@@ -1,6 +1,4 @@
-## About This Application
-
-### API Functionality
+## API Functionality
 
 **POST Endpoint**
 
@@ -20,7 +18,7 @@
 1. Implement a GET route to retrieve the mock results.
 2. This route should accept a Job ID and return the corresponding mock results.
 
-### Application Requirements
+## Application Requirements
 
 **Test-Driven Development**
 
