@@ -1,23 +1,3 @@
-## API Functionality
-
-**POST Endpoint**
-
-1. Endpoint to receive POST requests containing a text and a list of tasks (array format).
-2. Validate the received text against a predefined maximum length.
-3. Validate the tasks against a specific set of task enums (available tasks: `call_reason`, `call_actions`, `satisfaction`, `call_segments`, `summary`).
-4. On successful validation, add a mock result action to a queue and return a Job ID.
-5. Store the Job in a database (model is composed of an uuid and timestamps).
-
-**Asynchronous Task Processing**
-
-1. Develop an action to provide a mock result for each task.
-2. This action should be processed asynchronously.
-
-**GET Endpoint**
-
-1. Implement a GET route to retrieve the mock results.
-2. This route should accept a Job ID and return the corresponding mock results.
-
 ## Application Requirements
 
 **Test-Driven Development**
@@ -31,3 +11,49 @@
 1. Ensure the application is containerized and can be run using Docker.
 2. Utilize Laravel Sail for easy Docker management.
 3. Include Swoole within the Docker setup for Octane.
+
+### 💡Quick One
+1. The `make setup:app` command simplifies the setup process of this application on your local environment. 
+It automates the following steps:
+   - **Pulls Required Docker Images:** Fetches necessary Docker images for PostgreSQL, Redis, and Laravel Sail.
+   - **Creates Essential Containers:** Initializes PostgreSQL, Redis, and Laravel Sail containers.
+   - **Sets Up Composer:** Prepares Composer for dependency management.
+   - **Installs Dependencies:** Executes composer install to install project dependencies.
+   - **Generates Encryption Key:** Creates a unique encryption key for your Laravel application.
+   - **Configures Supervisor:** Sets up Supervisor to manage critical processes.
+   - **Database Setup:** Initializes the application's database, creating required tables.
+2. The `.env` file must have the folloiwng key variables
+   - `APP_PORT=6745`
+   - `APP_URL=http://localhost:6745`
+   - `REDIS_HOST=redis`
+   - `OCTANE_SERVER=swoole`
+
+## Extra Commands
+Run php pest tests
+```shell
+make run-test
+```
+
+Start running the application
+```shell
+make start
+```
+
+Stop the application containers
+```shell
+make stop
+```
+
+### Tools, Services and Principles Used
+- **DB Service:** Postgres
+- **Queue Service:** Redis
+- **Tools**
+  - Swoole
+  - Redis
+  - Laravel Actions Package
+  - Laravel Octane
+  - Laravel Sail
+  - PHP Pest
+- **Principles**
+  - TDD
+  - DDD
